@@ -1,0 +1,30 @@
+{
+  "name": "dengonban-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "scan-secrets": "node scripts/scan-secrets.mjs",
+    "ci": "npm run typecheck && npm run lint && npm test && npm run scan-secrets"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@eslint/js": "^9.24.0",
+    "@types/node": "^22.14.0",
+    "eslint": "^9.24.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.29.0",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.171.0",
+    "@cloudflare/vitest-plugin": "1.10.3",
+    "prettier": "^3.5.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  }
+}

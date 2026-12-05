@@ -1,0 +1,5 @@
+# Optional. Create .dev.vars only if you want local event delivery.
+# Do not commit .dev.vars.
+# GROK_ROUTINE_WEBHOOK_URL=https://example.invalid/webhook
+# EVENT_SIGNING_SECRET=REPLACE_WITH_DUMMY_SECRET
+# GROK_ROUTINE_WEBHOOK_AUTH_HEADER=Authorization: Bearer REPLACE_WITH_DUMMY_TOKEN

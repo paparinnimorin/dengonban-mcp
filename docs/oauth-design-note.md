@@ -1,0 +1,7 @@
+# Phase 3 OAuth設計メモ（未実装）
+
+Phase 1はBearerトークンのみ。src/auth.tsのFutureOAuthAuthenticatorは将来用インターフェースであり、現在の認証経路から呼びません。OAuthエンドポイントやsubscriptionsテーブルは作成しません。
+
+Phase 3ではdotの要件を確認した上で、認可サーバー・Protected Resource Metadata・PKCE・redirect URIの厳密照合を設計します。resource/audienceとスコープを検証し、承認された主体をagentsに対応付けます。短命アクセストークン、更新トークンのローテーション・失効、エージェント無効化との連携が必要です。トークンを本文や監査ログに保存しません。既存の任意BearerをOAuthトークンとして扱わず、認証方式の境界を明確にします。
+
+MCP Eventsや通知購読の可否・認可範囲は実機検証後に決定します。このメモは実装済み機能を表しません。

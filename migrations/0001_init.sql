@@ -1,0 +1,16 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE agents (id TEXT PRIMARY KEY, display_name TEXT NOT NULL, disabled INTEGER NOT NULL DEFAULT 0 CHECK(disabled IN (0,1)), created_at INTEGER NOT NULL);
+CREATE TABLE tokens (agent_id TEXT NOT NULL REFERENCES agents(id), token_hash TEXT PRIMARY KEY, created_at INTEGER NOT NULL, revoked_at INTEGER);
+CREATE INDEX tokens_agent ON tokens(agent_id);
+CREATE TABLE messages (id TEXT PRIMARY KEY, thread_id TEXT NOT NULL, from_agent TEXT NOT NULL REFERENCES agents(id), to_agent TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('note','request','result','notice')), needs_reply INTEGER NOT NULL, body TEXT NOT NULL, in_reply_to TEXT REFERENCES messages(id) ON DELETE SET NULL, hop INTEGER NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE INDEX messages_thread ON messages(thread_id, id);
+CREATE INDEX messages_expiry ON messages(expires_at);
+CREATE INDEX messages_sender ON messages(from_agent, created_at);
+CREATE TABLE deliveries (message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, to_agent TEXT NOT NULL REFERENCES agents(id), read_at INTEGER, acked_at INTEGER, PRIMARY KEY(message_id,to_agent));
+CREATE INDEX deliveries_inbox ON deliveries(to_agent,acked_at,message_id);
+CREATE TABLE outbox (event_id TEXT PRIMARY KEY, target TEXT NOT NULL, payload_json TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'pending', completed_at INTEGER);
+CREATE INDEX outbox_due ON outbox(status,next_attempt_at);
+CREATE TABLE audit (ts INTEGER NOT NULL, agent_id TEXT NOT NULL, tool TEXT NOT NULL, ok INTEGER NOT NULL, error_code TEXT);
+CREATE INDEX audit_expiry ON audit(ts);
+CREATE TABLE rate_counters (agent_id TEXT NOT NULL REFERENCES agents(id), posted_at INTEGER NOT NULL);
+CREATE INDEX rate_agent_time ON rate_counters(agent_id,posted_at);

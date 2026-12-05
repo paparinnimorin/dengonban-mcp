@@ -1,0 +1,11 @@
+node_modules/
+.dev.vars
+.env
+.wrangler/
+dist/
+coverage/
+*.local.sql
+secrets/
+*.token
+*.log
+mini-files/

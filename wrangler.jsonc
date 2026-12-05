@@ -1,0 +1,15 @@
+{
+  "name": "dengonban-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["fetch_redirect_error"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dengonban",
+      "database_id": "<YOUR_D1_DATABASE_ID>",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "triggers": { "crons": ["* * * * *", "0 0 * * *"] },
+}
